@@ -19,6 +19,8 @@ const HEART = '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.400-7-10a4 4 0 0 1 
 /* 남은 시간: 화면의 모든 [data-cd]를 1초마다 줄입니다 */
 setInterval(() => { $$('[data-cd]').forEach(e => { let v = +e.dataset.cd - 1; if (v < 0) v = +e.dataset.cd0 || 3600; e.dataset.cd = v; e.textContent = hms(v); }); }, 1000);
 
+const toast = (() => { const t = $('#toast'); let h; return m => { t.textContent = m; t.classList.add('on'); clearTimeout(h); h = setTimeout(() => t.classList.remove('on'), 2600); }; })();
+
 /* ---------- 소리(합성음) ---------- */
 const Snd = {
   on: true, ctx: null,
@@ -34,8 +36,25 @@ const Snd = {
   like() { this.tone(1200, 0, .06, 'triangle'); this.tone(1800, .05, .09, 'triangle', .04); },
   unlock() { this.tone(150, 0, .5, 'sine', .12); this.tone(70, .06, .8, 'sine', .12); this.tone(2100, 0, .05, 'square', .02); },
   shut() { this.tone(900, 0, .03, 'square'); this.tone(300, .035, .07, 'square', .04); },
-  tick() { this.tone(680, 0, .04, 'sine', .03); }
+  tick() { this.tone(680, 0, .04, 'sine', .03); },
+  beat() { this.tone(72, 0, .17, 'sine', .22); this.tone(56, .2, .22, 'sine', .18); }
 };
+
+/* ---------- 노래(테마곡) ---------- */
+const BGM = (() => {
+  const box = $('#bgm'), tg = $('#bgm-tg'), bar = $('#bgm-bar'), fill = $('i', bar), tm = $('#bgm-tm');
+  const a = new Audio(); a.preload = 'none'; a.loop = true; a.src = 'assets/bgm/just-a-mission.mp3'; a.volume = 0;
+  const VOL = .5; let on = false, tried = false, fid = 0;
+  const fade = (to, ms, done) => { cancelAnimationFrame(fid); const from = a.volume, t0 = performance.now(); const f = t => { const k = Math.min(1, Math.max(0, (t - t0) / ms)); a.volume = from + (to - from) * k; if (k < 1) fid = requestAnimationFrame(f); else if (done) done(); }; fid = requestAnimationFrame(f); };
+  const ui = () => { box.classList.toggle('play', on); document.body.classList.toggle('bgm-on', on); tg.setAttribute('aria-pressed', on); tg.setAttribute('aria-label', on ? '노래 멈추기' : '노래 재생'); };
+  const play = () => { tried = true; on = true; a.muted = !Snd.on; ui(); const p = a.play(); fade(VOL, 1600); if (p && p.catch) p.catch(() => { on = false; tried = false; ui(); }); };
+  const pause = () => { on = false; ui(); fade(0, 300, () => { if (!on) a.pause(); }); };
+  tg.addEventListener('click', () => { tried = true; if (on) pause(); else { play(); toast('♪ Just a Mission · 서큐버스 바이러스 테마곡'); } });
+  a.addEventListener('timeupdate', () => { const d = a.duration || 0, t = a.currentTime; fill.style.width = (d ? t / d * 100 : 0) + '%'; tm.textContent = Math.floor(t / 60) + ':' + pad(Math.floor(t % 60)); });
+  bar.addEventListener('click', e => { if (!isFinite(a.duration)) return; const r = bar.getBoundingClientRect(); a.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * a.duration; });
+  if ('mediaSession' in navigator && window.MediaMetadata) { try { navigator.mediaSession.metadata = new MediaMetadata({ title: 'Just a Mission', artist: '서큐버스 바이러스', artwork: [{ src: 'assets/bgm/cover.webp', sizes: '320x320', type: 'image/webp' }] }); } catch (e) { } }
+  return { auto() { if (!tried) play(); }, mute(m) { a.muted = m; } };
+})();
 
 /* ---------- 떠다니는 입자 · 하트 ---------- */
 const FX = (() => {
@@ -68,26 +87,28 @@ const FX = (() => {
   };
 })();
 
-const toast = (() => { const t = $('#toast'); let h; return m => { t.textContent = m; t.classList.add('on'); clearTimeout(h); h = setTimeout(() => t.classList.remove('on'), 2600); }; })();
 
 /* ---------- 입장: 잠금화면 ---------- */
 function gate(start) {
   const g = $('#gate');
   const fin = () => { document.body.classList.remove('pre'); document.body.classList.add('in'); start(); };
-  if ((location.hash && location.hash.length > 1) || /[?&]skip\b/.test(location.search)) { g.remove(); fin(); return; }
+  if ((location.hash && location.hash.length > 1) || /[?&]skip\b/.test(location.search)) { g.remove(); fin(); addEventListener('click', e => { if (!e.target.closest('#bgm')) BGM.auto(); }, { once: true, capture: true }); return; }
+  const fl = $('#g-fl'); for (let i = 0, n = RM ? 0 : (innerWidth < 700 ? 12 : 22); i < n; i++) { const h = document.createElement('i'), z = Math.round(8 + Math.random() * 20); h.style.cssText = `left:${(Math.random() * 100).toFixed(1)}%;width:${z}px;height:${z}px;animation-duration:${(8 + Math.random() * 9).toFixed(1)}s;animation-delay:${(-Math.random() * 17).toFixed(1)}s;--o:${(.14 + Math.random() * .42).toFixed(2)};--sw:${Math.round((Math.random() - .5) * 110)}px`; fl.append(h); }
   const now = new Date(), d = new Date(2027, now.getMonth(), now.getDate());
   const tick = () => { const n = new Date(); $('#lk-time').textContent = pad(n.getHours()) + ':' + pad(n.getMinutes()); }; tick(); const ti = setInterval(tick, 10000);
   $('#lk-date').textContent = `2027년 ${d.getMonth() + 1}월 ${d.getDate()}일 ${'일월화수목금토'[d.getDay()]}요일`;
   const list = $('#lk-noti'), timers = []; let woke = false, gone = false;
   const wake = () => {
-    if (woke) return; woke = true; Snd.init(); g.classList.remove('off'); g.classList.add('on');
+    if (woke) return; woke = true; Snd.init(); Snd.beat(); BGM.auto(); g.classList.add('hit');
+    const hr = $('.wk-h', g).getBoundingClientRect(); FX.burst(hr.left + hr.width / 2, hr.top + hr.height / 2, 30);
+    timers.push(setTimeout(() => { g.classList.remove('off'); g.classList.add('on'); }, RM ? 0 : 420));
     D.lock.forEach((n, i) => timers.push(setTimeout(() => {
       list.append(el('li', n.alert ? 'alert' : '', `<span class="ni">${n.alert ? '!' : `<img src="${av(n.av)}" alt="">`}</span><div><p class="nh"><b>${n.app}</b><em>${n.time}</em></p>${n.who ? `<p class="nw">${n.who}</p>` : ''}<p class="nt">${n.text}</p></div>`));
       if (n.alert) { Snd.alert(); g.classList.add('buzz'); setTimeout(() => g.classList.remove('buzz'), 1600); } else Snd.noti();
-    }, 700 + i * 1150)));
+    }, 1150 + i * 1150)));
   };
   const open = () => {
-    if (gone) return; gone = true; timers.forEach(clearTimeout); clearInterval(ti); Snd.init(); Snd.unlock(); g.classList.add('on', 'open');
+    if (gone) return; gone = true; timers.forEach(clearTimeout); clearInterval(ti); Snd.init(); Snd.unlock(); BGM.auto(); g.classList.remove('off'); g.classList.add('on', 'open');
     setTimeout(() => { g.classList.add('bye'); fin(); }, RM ? 150 : 1150); setTimeout(() => g.remove(), RM ? 600 : 2100);
   };
   $('#wake').addEventListener('click', wake);
@@ -331,7 +352,7 @@ function common() {
     (function f() { gx += (tx - gx) * .12; gy += (ty - gy) * .12; gl.style.transform = `translate3d(${gx}px,${gy}px,0)`; requestAnimationFrame(f); })();
   }
   // 소리 버튼
-  const sb = $('#snd'); sb.addEventListener('click', () => { Snd.on = !Snd.on; Snd.init(); sb.setAttribute('aria-pressed', Snd.on); sb.setAttribute('aria-label', Snd.on ? '소리 끄기' : '소리 켜기'); if (Snd.on) Snd.noti(); });
+  const sb = $('#snd'); sb.addEventListener('click', () => { Snd.on = !Snd.on; Snd.init(); sb.setAttribute('aria-pressed', Snd.on); sb.setAttribute('aria-label', Snd.on ? '소리 끄기' : '소리 켜기'); BGM.mute(!Snd.on); if (Snd.on) Snd.noti(); });
   addEventListener('pointerdown', () => Snd.init(), { once: true });
 }
 

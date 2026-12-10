@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=JetBrains+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=2">
+<link rel="stylesheet" href="assets/site.css?v=3">
 </head>
 <body class="pre">
 
@@ -24,25 +24,45 @@
 <!-- 입장: 잠금화면 -->
 <div id="gate" class="off" role="dialog" aria-label="입장 화면">
   <div class="lk-wall" aria-hidden="true"></div>
+  <div class="g-fl" id="g-fl" aria-hidden="true"></div>
   <div class="lk">
     <div class="lk-status" aria-hidden="true"><span>SC 5G</span><span>▂▄▆ 87%</span></div>
-    <div class="lk-clock"><b id="lk-time">21:47</b><span id="lk-date"></span></div>
+    <div class="lk-clock"><b id="lk-time">21:47</b><span id="lk-date"></span>
+      <p class="lk-np" aria-hidden="true"><span class="eq"><i></i><i></i><i></i><i></i></span><b>Just a Mission</b><em>서큐버스 바이러스 테마곡</em></p></div>
     <ul id="lk-noti" aria-live="polite"></ul>
     <div class="lk-bottom">
       <div id="slide" role="button" tabindex="0" aria-label="밀어서 잠금 해제">
-        <i id="knob" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></i>
+        <i id="knob" aria-hidden="true"><svg viewBox="0 0 32 30"><path d="M16 28.5C6.5 21.4 1.5 16.2 1.5 9.8C1.5 5.2 5 2 9.2 2C11.9 2 14.4 3.4 16 5.7C17.6 3.4 20.1 2 22.8 2C27 2 30.5 5.2 30.5 9.8C30.5 16.2 25.5 21.4 16 28.5Z"/></svg></i>
         <span>밀어서 잠금 해제</span>
       </div>
       <p class="lk-19"><b>19</b>성인 이용자를 위한 작품의 소개 페이지입니다.</p>
     </div>
   </div>
-  <button id="wake" type="button"><i aria-hidden="true"></i><span>화면을 눌러 주세요</span></button>
+  <button id="wake" type="button">
+    <svg class="wk-ecg l" viewBox="0 0 600 120" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path class="b" d="M0 60H452l10-8 10 8h16l9-36 13 70 10-44 8 10H600"/><path class="p" pathLength="100" d="M0 60H452l10-8 10 8h16l9-36 13 70 10-44 8 10H600"/></svg>
+    <svg class="wk-ecg r" viewBox="0 0 600 120" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><path class="b" d="M0 60H52l9-36 13 70 10-44 8 10h16l10-8 10 8H600"/><path class="p" pathLength="100" d="M0 60H52l9-36 13 70 10-44 8 10h16l10-8 10 8H600"/></svg>
+    <span class="wk-top" aria-hidden="true">◤ SUCCUBUS VIRUS ◢</span>
+    <span class="wk-heart" aria-hidden="true">
+      <svg class="wk-r" viewBox="0 0 32 30"><path d="M16 28.5C6.5 21.4 1.5 16.2 1.5 9.8C1.5 5.2 5 2 9.2 2C11.9 2 14.4 3.4 16 5.7C17.6 3.4 20.1 2 22.8 2C27 2 30.5 5.2 30.5 9.8C30.5 16.2 25.5 21.4 16 28.5Z"/></svg><svg class="wk-r" viewBox="0 0 32 30"><path d="M16 28.5C6.5 21.4 1.5 16.2 1.5 9.8C1.5 5.2 5 2 9.2 2C11.9 2 14.4 3.4 16 5.7C17.6 3.4 20.1 2 22.8 2C27 2 30.5 5.2 30.5 9.8C30.5 16.2 25.5 21.4 16 28.5Z"/></svg><svg class="wk-r" viewBox="0 0 32 30"><path d="M16 28.5C6.5 21.4 1.5 16.2 1.5 9.8C1.5 5.2 5 2 9.2 2C11.9 2 14.4 3.4 16 5.7C17.6 3.4 20.1 2 22.8 2C27 2 30.5 5.2 30.5 9.8C30.5 16.2 25.5 21.4 16 28.5Z"/></svg>
+      <svg class="wk-h" viewBox="0 0 32 30"><defs><linearGradient id="wk-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff86a0"/><stop offset=".5" stop-color="#ff2d55"/><stop offset="1" stop-color="#b10c38"/></linearGradient></defs><path d="M16 28.5C6.5 21.4 1.5 16.2 1.5 9.8C1.5 5.2 5 2 9.2 2C11.9 2 14.4 3.4 16 5.7C17.6 3.4 20.1 2 22.8 2C27 2 30.5 5.2 30.5 9.8C30.5 16.2 25.5 21.4 16 28.5Z" fill="url(#wk-g)" stroke="none"/><path class="gl" d="M8.6 5.2C6.3 5.7 4.7 7.6 4.6 9.9"/></svg>
+    </span>
+    <span class="wk-txt">화면을 눌러 주세요</span>
+    <span class="wk-sub" aria-hidden="true">2027 · KOREA</span>
+  </button>
   <div id="gate-win" class="win" aria-hidden="true"><p class="wt">◤ SUCCUBUS VIRUS ◢</p><p class="wb">잠금 해제</p><p class="wl">2027 · KOREA</p></div>
   <button id="skip" type="button">건너뛰기</button>
 </div>
 
 <div id="infect" aria-hidden="true"><i></i></div>
 <div id="infect-n" aria-hidden="true">침식 <b>0</b>%</div>
+
+<!-- 노래 -->
+<div id="bgm" class="bgm">
+  <button id="bgm-tg" type="button" aria-pressed="false" aria-label="노래 재생"><img src="assets/bgm/cover.webp" alt="" width="46" height="46"><svg class="pl" viewBox="0 0 24 24"><path d="M8.5 5.5v13l10.5-6.5z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M8.5 6v12M15.5 6v12"/></svg></button>
+  <div class="bgm-in"><p><b>Just a Mission</b><span>서큐버스 바이러스 테마곡</span></p><div class="bgm-bar" id="bgm-bar" aria-hidden="true"><i></i></div></div>
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <span class="bgm-tm" id="bgm-tm" aria-hidden="true">0:00</span>
+</div>
 
 <!-- 앱 탭 -->
 <nav id="rail" aria-label="섹션 이동">
@@ -71,7 +91,7 @@
       <div class="win" id="hero-win"></div>
       <p class="eyebrow"><b>19+</b>2027년 한국 · 현대 미션물 · 크랙 캐릭터 챗</p>
       <h1><span class="glitch" data-text="서큐버스">서큐버스</span><span class="glitch" data-text="바이러스">바이러스</span></h1>
-      <p class="lead">감염된 여성의 머리 위에는 붉은 창이 뜹니다. 창에 적힌 미션을 기한 안에 끝내지 못하면 목숨을 잃습니다. 같은 아파트에 사는 세 사람의 미션 상대는 당신입니다.</p>
+      <p class="lead">감염된 여성의 머리 위에는 붉은 창이 뜹니다. 창에 적힌 미션을 기한 안에 끝내지 못하면 목숨을 잃습니다. 창은 누구에게나 보이고 정해진 상대도 없지만, 같은 아파트에 사는 세 사람은 당신을 찾아옵니다.</p>
       <div class="btns"><a class="btn pri" data-crack href="#">크랙에서 대화하기</a><a class="btn" href="#story">등장인물 보기</a></div>
     </div>
     <aside class="trend" id="trend" aria-label="실시간 트렌드"></aside>
@@ -198,7 +218,7 @@
 
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/data.js?v=1"></script>
-<script src="assets/site.js?v=1"></script>
+<script src="assets/data.js?v=2"></script>
+<script src="assets/site.js?v=2"></script>
 </body>
 </html>
